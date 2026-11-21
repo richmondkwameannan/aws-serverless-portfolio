@@ -3,108 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Annan Richmond Kwame | Cloud Engineer</title>
-    <style>
-        :root {
-            --glass: rgba(255, 255, 255, 0.95);
-            --primary: #3b82f6;
-            --dark: #0f172a;
-        }
-
-        body {
-            margin: 0;
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            font-family: 'Inter', system-ui, sans-serif;
-            color: #334155;
-            min-height: 100vh;
-        }
-
-        header { padding: 4rem 2rem; text-align: center; color: white; }
-        header h1 { font-size: 3rem; margin: 0; }
-
-        .container { max-width: 700px; margin: -2rem auto 4rem; padding: 0 1rem; }
-
-        .card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-            margin-bottom: 2rem;
-            transition: transform 0.3s ease;
-        }
-        
-        .card:hover { transform: translateY(-5px); }
-
-        h2 { color: var(--dark); border-left: 4px solid var(--primary); padding-left: 1rem; }
-
-        .badge {
-            background: var(--primary);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .visitor-counter-fixed {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: var(--dark);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-    </style>
+    <title>Richmond Kwame Annan | Cloud Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Annan Richmond Kwame</h1>
-        <p>AWS Certified Cloud Practitioner | Cloud Engineer</p>
-    </header>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Richmond<span class="dot">.</span></a>
+            <ul class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
 
-    <div class="container">
-        <section class="card">
-            <h2>About Me</h2>
-            <p>I am a Cloud Engineer specialized in AWS architecture. I build event-driven systems using Lambda, DynamoDB, and Infrastructure as Code.</p>
-        </section>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">Richmond Kwame Annan</h1>
+            <p class="hero-title">AWS Certified Cloud Practitioner <span class="divider">|</span> Cloud Engineer</p>
+            <p class="hero-description">
+                I specialize in building highly available, event-driven AWS architectures. Leveraging Infrastructure as Code, containerization, and serverless design to deploy scalable, cost-optimized solutions.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="https://linkedin.com/in/Richmond-Kwame-Annan" target="_blank" class="btn btn-outline">LinkedIn Profile</a>
+            </div>
+            
+            <div class="hero-visitor">
+                <span class="visitor-label">Site Visitors</span>
+                <span class="visitor-count" id="visitor-count">...</span>
+            </div>
+        </div>
+    </section>
 
-        <section class="card">
-            <h2>Projects</h2>
-            <h3>Serverless Cloud Portfolio</h3>
-            <p>A highly available, cost-optimized personal site hosted on AWS using S3, CloudFront, and Infrastructure as Code principles.</p>
-        </section>
+    <!-- ABOUT -->
+    <section id="about" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>I am a Cloud Engineer with a background in Materials Science & Engineering and specialized training from the <strong>AWS re/Start Program</strong>. My focus is on system diagnostics, troubleshooting, and root-cause analysis within cloud environments.</p>
+                    <p>Currently engineering scalable containerized infrastructure at Azubi Africa, I bring experience in managing end-to-end data pipelines, automating cloud resource provisioning, and enforcing rigorous security protocols.</p>
+                </div>
+                <div class="about-info">
+                    <div class="info-item">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">Accra, Ghana</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Certification</span>
+                        <span class="info-value">AWS Certified Cloud Practitioner (CLF-C02)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Education</span>
+                        <span class="info-value">BSc Materials Science & Engineering, University of Ghana</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <section class="card">
-            <h2>Certifications</h2>
-            <p><span class="badge">AWS CERTIFIED</span></p>
-            <p><strong>AWS Certified Cloud Practitioner (CLF-C02)</strong></p>
-        </section>
-    </div>
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">☁️</div>
+                    <h3>Cloud Platforms</h3>
+                    <p>AWS (EC2, VPC, IAM, S3, CloudFront, ALB, Auto Scaling, CloudWatch, DynamoDB, Cognito, Lambda, API Gateway)</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>OS & Scripting</h3>
+                    <p>Linux (Ubuntu, Amazon Linux), WSL 2, Bash Scripting, Python (automation), Node.js</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔒</div>
+                    <h3>Networking & Security</h3>
+                    <p>VPC Networking, Public/Private Subnets, Security Groups, IAM Policies, OAC, HTTPS/TLS</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🛠️</div>
+                    <h3>Core Competencies</h3>
+                    <p>System Diagnostics, Root-Cause Analysis, CI/CD, Infrastructure as Code (Terraform, CDK), Docker</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <div class="visitor-counter-fixed">
-        Visitors: <span id="visitor-count">...</span>
-    </div>
+    <!-- PROJECTS -->
+    <section id="projects" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <span class="project-tag">Serverless SaaS</span>
+                    <h3>Tenancy Ledger</h3>
+                    <p>Designed a multi-tenant property management backend using AWS CDK (TypeScript), reducing IaC complexity by 35%. Modeled a single-table DynamoDB schema supporting 10+ access patterns at single-digit millisecond latency. Integrated Cognito user pools and API Gateway custom authorizers for zero-trust RBAC.</p>
+                    <div class="project-tech">
+                        <span>AWS CDK</span>
+                        <span>DynamoDB</span>
+                        <span>Cognito</span>
+                        <span>API Gateway</span>
+                    </div>
+                </div>
 
-    <script>
-        // Update this URL with your actual API Gateway URL
-        const apiEndpoint = 'https://81fiu33r14.execute-api.us-east-1.amazonaws.com/default/update-count';
+                <div class="project-card">
+                    <span class="project-tag">Cloud Architecture</span>
+                    <h3>Secure Multi-Tier Web Architecture</h3>
+                    <p>Architected a highly available multi-tier web application, improving page load speed by 40% via offloading static assets. Configured CloudFront with Origin Access Control (OAC) for private S3 delivery. Built CI/CD using GitHub Actions, reducing deployment lead time by 75%.</p>
+                    <div class="project-tech">
+                        <span>CloudFront</span>
+                        <span>ALB</span>
+                        <span>EC2</span>
+                        <span>GitHub Actions</span>
+                    </div>
+                </div>
 
-        async function updateVisitorCount() {
-            const counterElement = document.getElementById('visitor-count');
-            try {
-                const response = await fetch(apiEndpoint, { method: 'POST' });
-                const data = await response.json();
-                counterElement.innerText = data.visitorCount;
-            } catch (error) {
-                counterElement.innerText = '0';
-            }
-        }
-        window.onload = updateVisitorCount;
-    </script>
+                <div class="project-card">
+                    <span class="project-tag">Personal Project</span>
+                    <h3>Serverless Cloud Resume Portfolio</h3>
+                    <p>Built and deployed a high-availability static web portfolio hosted on AWS S3 under $1/month operating cost. Automated infrastructure provisioning and CI using Terraform IaC and GitHub Actions, reducing deployment time from 20 minutes to under 2 minutes.</p>
+                    <div class="project-tech">
+                        <span>AWS S3</span>
+                        <span>Terraform</span>
+                        <span>GitHub Actions</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-subtitle">I'm currently open to new opportunities and cloud engineering roles. Whether you have a question or just want to connect, my inbox is open.</p>
+            
+            <div class="contact-grid">
+                <a href="mailto:ricannan00@gmail.com" class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">ricannan00@gmail.com</span>
+                </a>
+                <a href="https://linkedin.com/in/Richmond-Kwame-Annan" target="_blank" class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">Richmond-Kwame-Annan</span>
+                </a>
+                <a href="https://github.com/Aysync" target="_blank" class="contact-card">
+                    <div class="contact-icon">🐙</div>
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">Aysync</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Richmond Kwame Annan. All rights reserved.</p>
+            <p class="footer-sub">Built with AWS Serverless Architecture & GitHub Actions</p>
+        </div>
+    </footer>
+
+    <!-- Load JS -->
+    <script src="script.js"></script>
 </body>
 </html>
