@@ -1,0 +1,50 @@
+name: Deploy to S3
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'script.js'
+      - 'style.css'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-s3-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::503638491662:role/github-actions-s3-deploy
+          aws-region: us-east-1
+          role-session-name: gha-s3-deploy-${{ github.run_id }}
+
+      - name: Sync HTML (no-cache)
+        run: |
+          aws s3 sync . s3://my-visitor-counter-bucket \
+            --exclude "*" \
+            --include "*.html" \
+            --cache-control "no-cache, must-revalidate" \
+            --metadata-directive REPLACE
+
+      - name: Sync JS/CSS (cached)
+        run: |
+          aws s3 sync . s3://my-visitor-counter-bucket \
+            --exclude "*" \
+            --include "*.js" \
+            --include "*.css" \
+            --cache-control "public, max-age=3600" \
+            --metadata-directive REPLACE
